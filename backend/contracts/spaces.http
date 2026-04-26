@@ -1,0 +1,10 @@
+GET /api/spaces
+
+###
+
+POST /api/spaces
+Content-Type: application/json
+
+{
+  "title": "Новое пространство"
+}

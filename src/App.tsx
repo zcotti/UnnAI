@@ -1,19 +1,53 @@
-import "./App.css";
-import { Sidebar } from "./components/Sidebar/Sidebar";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { SpacesPage } from "./pages/Spaces/SpacesPage";
-import { NewChatPage } from "./pages/NewChatPage/NewChatPage";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import "./App.scss";
+import { Sidebar, ThemeToggle } from "./components";
+import { useChats } from "./hooks";
+import { NewChatPage, SpacesPage } from "./pages";
 
 function App() {
+  const {
+    activeChat,
+    activeChatId,
+    chats,
+    createNewChat,
+    isAnswering,
+    selectChat,
+    sendMessage,
+  } = useChats();
+
   return (
     <Router>
       <div className="app-container">
-        <Sidebar />
+        <Sidebar
+          chats={chats}
+          activeChatId={activeChatId}
+          onNewChat={createNewChat}
+          onSelectChat={selectChat}
+        />
 
         <main className="main-content">
+          <ThemeToggle />
           <Routes>
-            <Route path="/" element={<NewChatPage />} />
-            <Route path="/new-chat" element={<NewChatPage />} />
+            <Route
+              path="/"
+              element={
+                <NewChatPage
+                  messages={activeChat?.messages ?? []}
+                  isAnswering={isAnswering}
+                  onSend={sendMessage}
+                />
+              }
+            />
+            <Route
+              path="/new-chat"
+              element={
+                <NewChatPage
+                  messages={activeChat?.messages ?? []}
+                  isAnswering={isAnswering}
+                  onSend={sendMessage}
+                />
+              }
+            />
             <Route path="/spaces" element={<SpacesPage />} />
           </Routes>
         </main>

@@ -15,8 +15,8 @@
 
   padding: 16px;
 
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
   border-radius: 12px;
 
   display: flex;
@@ -26,15 +26,16 @@
   text-align: left;
   cursor: pointer;
 
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--app-card-shadow);
 
   transition: transform 120ms ease, box-shadow 120ms ease,
     border-color 120ms ease;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08), 0 12px 24px rgba(0, 0, 0, 0.06);
-    border-color: #d1d5db;
+    box-shadow: var(--app-card-shadow-hover);
+    background: var(--app-surface-soft);
+    border-color: var(--app-border);
   }
 
   &:active {
@@ -44,7 +45,7 @@
 
 /* CREATE CARD BACKGROUND */
 .create {
-  background: #f2f8ff;
+  background: var(--app-primary-tint);
 }
 
 /* ICON */
@@ -53,7 +54,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #e6f0ff;
+  background: var(--app-primary-soft);
 
   display: flex;
   align-items: center;
@@ -64,7 +65,7 @@
   font-size: 26px;
   line-height: 1;
   font-weight: 400;
-  color: #2563eb;
+  color: var(--app-icon-accent);
 }
 
 /* TEXT */
@@ -72,7 +73,7 @@
 .title {
   font-size: 15px;
   font-weight: 600;
-  color: #111827;
+  color: var(--app-text);
 
   white-space: nowrap;
   overflow: hidden;
@@ -81,5 +82,5 @@
 
 .meta {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--app-text-muted);
 }

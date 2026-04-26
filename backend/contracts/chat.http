@@ -1,0 +1,6 @@
+POST /api/chat
+Content-Type: application/json
+
+{
+  "message": "Привет, unnAI"
+}

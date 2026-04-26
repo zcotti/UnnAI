@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-soft: #f1f6f9;
+  --app-surface-muted: #f9fbfe;
+  --app-sidebar-bg: #f1f6f9;
+  --app-border: #dadee0;
+  --app-border-strong: #0f4a92;
+  --app-text: #142033;
+  --app-text-soft: #516173;
+  --app-text-muted: #6b7280;
+  --app-primary: #1d60ad;
+  --app-primary-strong: #0f4a92;
+  --app-primary-hover: #15559c;
+  --app-primary-soft: #e6f0ff;
+  --app-primary-tint: #f2f8ff;
+  --app-title: #1d60ad;
+  --app-nav-hover: #15559c;
+  --app-heading: #1d60ad;
+  --app-icon-accent: #2563eb;
+  --app-logo-filter: none;
+  --chat-user-bg: #edf3fe;
+  --chat-user-text: #142033;
+  --app-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+  --app-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --app-card-shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.08), 0 12px 24px rgba(0, 0, 0, 0.06);
+  --app-backdrop: rgba(0, 0, 0, 0.35);
+  --app-focus: rgba(21, 85, 156, 0.2);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-main: #212121;
+  --bg-secondary: #2f2f2f;
+  --bg-tertiary: #3a3a3a;
+  --text-primary: #ececec;
+  --text-secondary: #b4b4b4;
+  --text-muted: #8e8e8e;
+  --border: #3f3f3f;
+  --accent: #10a37f;
+  --accent-hover: #0e8f6f;
+
+  --app-bg: var(--bg-main);
+  --app-surface: var(--bg-secondary);
+  --app-surface-soft: var(--bg-tertiary);
+  --app-surface-muted: var(--bg-secondary);
+  --app-sidebar-bg: var(--bg-main);
+  --app-border: var(--border);
+  --app-border-strong: var(--bg-tertiary);
+  --app-text: var(--text-primary);
+  --app-text-soft: var(--text-secondary);
+  --app-text-muted: var(--text-muted);
+  --app-primary: var(--accent);
+  --app-primary-strong: var(--accent);
+  --app-primary-hover: var(--accent-hover);
+  --app-primary-soft: var(--bg-tertiary);
+  --app-primary-tint: var(--bg-tertiary);
+  --app-title: var(--text-primary);
+  --app-nav-hover: #ececec;
+  --app-heading: var(--text-primary);
+  --app-icon-accent: var(--text-secondary);
+  --app-logo-filter: brightness(0) saturate(100%) invert(93%) sepia(0%) saturate(11%) hue-rotate(143deg) brightness(103%) contrast(92%);
+  --chat-user-bg: var(--bg-secondary);
+  --chat-user-text: var(--text-primary);
+  --app-shadow: 0 1px 10px rgba(18, 18, 18, 0.28);
+  --app-card-shadow: 0 1px 2px rgba(18, 18, 18, 0.22), 0 10px 24px rgba(18, 18, 18, 0.14);
+  --app-card-shadow-hover: 0 3px 10px rgba(18, 18, 18, 0.28), 0 14px 30px rgba(18, 18, 18, 0.16);
+  --app-backdrop: rgba(18, 18, 18, 0.64);
+  --app-focus: rgba(16, 163, 127, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100vh;
+
+  color: var(--app-text);
+  background: var(--app-bg);
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}

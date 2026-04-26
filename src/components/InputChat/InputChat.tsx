@@ -1,9 +1,17 @@
-import { useState, useRef, useEffect} from "react";
-import type { KeyboardEvent, ChangeEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ChangeEvent, KeyboardEvent } from "react";
 import styles from "./InputChat.module.scss";
 
-export function InputChat() {
-  const [message, setMessage] = useState<string>("");
+type InputChatProps = {
+  disabled?: boolean;
+  onSend: (message: string) => void;
+};
+
+const TEXTAREA_MIN_HEIGHT = 62;
+const TEXTAREA_MAX_HEIGHT = 178;
+
+export function InputChat({ disabled = false, onSend }: InputChatProps) {
+  const [message, setMessage] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -13,12 +21,14 @@ export function InputChat() {
     textarea.style.height = "auto";
 
     const scrollHeight = textarea.scrollHeight;
-    const maxHeight = 200;
-    const newHeight = Math.min(scrollHeight, maxHeight);
+    const newHeight = Math.max(
+      TEXTAREA_MIN_HEIGHT,
+      Math.min(scrollHeight, TEXTAREA_MAX_HEIGHT),
+    );
 
     textarea.style.height = `${newHeight}px`;
 
-    if (scrollHeight > maxHeight) {
+    if (scrollHeight > TEXTAREA_MAX_HEIGHT) {
       textarea.style.overflowY = "auto";
       textarea.classList.add(styles.hasScroll);
     } else {
@@ -28,12 +38,15 @@ export function InputChat() {
   }, [message]);
 
   const handleSend = () => {
-    if (message.trim()) {
-      console.log("Отправлено:", message);
+    const trimmedMessage = message.trim();
+
+    if (trimmedMessage && !disabled) {
+      onSend(trimmedMessage);
       setMessage("");
 
       if (textareaRef.current) {
-        textareaRef.current.style.height = "110px";
+        textareaRef.current.style.height = `${TEXTAREA_MIN_HEIGHT}px`;
+        textareaRef.current.style.overflowY = "hidden";
         textareaRef.current.classList.remove(styles.hasScroll);
       }
     }
@@ -60,12 +73,15 @@ export function InputChat() {
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           className={styles.inputField}
+          disabled={disabled}
           rows={1}
         />
         <button
+          type="button"
           onClick={handleSend}
           className={styles.sendButton}
-          disabled={!message.trim()}
+          disabled={!message.trim() || disabled}
+          aria-label="Отправить сообщение"
         >
           <svg
             width="20"

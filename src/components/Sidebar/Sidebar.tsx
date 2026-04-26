@@ -1,17 +1,34 @@
-import { Chats } from "../Chats/Chats";
-import { NavBtn } from "../NavBtn/NavBtn";
+import type { ChatSession } from "../../types";
+import { Chats } from "../Chats";
+import { NavBtn } from "../NavBtn";
 import styles from "./Sidebar.module.scss";
 
-export function Sidebar() {
+type SidebarProps = {
+  chats: ChatSession[];
+  activeChatId: string | null;
+  onNewChat: () => void;
+  onSelectChat: (chatId: string) => void;
+};
+
+export function Sidebar({
+  chats,
+  activeChatId,
+  onNewChat,
+  onSelectChat,
+}: SidebarProps) {
   return (
     <div className={styles.navSideBar}>
       <img
         className={styles.logoUnn}
         src="./unn_logo.svg"
-        alt="Логотип лобача"
+        alt="Логотип ННГУ"
       />
-      <NavBtn />
-      <Chats />
+      <NavBtn onNewChat={onNewChat} />
+      <Chats
+        chats={chats}
+        activeChatId={activeChatId}
+        onSelectChat={onSelectChat}
+      />
     </div>
   );
 }
