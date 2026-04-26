@@ -1,0 +1,85 @@
+.page {
+  padding-top: 24px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 24px;
+}
+
+.card {
+  width: 260px;
+  height: 140px;
+
+  padding: 16px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  text-align: left;
+  cursor: pointer;
+
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+
+  transition: transform 120ms ease, box-shadow 120ms ease,
+    border-color 120ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08), 0 12px 24px rgba(0, 0, 0, 0.06);
+    border-color: #d1d5db;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* CREATE CARD BACKGROUND */
+.create {
+  background: #f2f8ff;
+}
+
+/* ICON */
+
+.iconCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e6f0ff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plus {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 400;
+  color: #2563eb;
+}
+
+/* TEXT */
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  font-size: 13px;
+  color: #6b7280;
+}

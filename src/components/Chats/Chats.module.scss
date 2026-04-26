@@ -1,0 +1,48 @@
+.chats {
+  margin-top: 20px;
+
+  margin-right: auto;
+  width: 100%;
+}
+
+.chatsText {
+  font-size: 13px;
+  color: #6b7280;
+
+  padding-left: 30px;
+}
+
+.chatLists {
+  margin-top: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  .navLink {
+    width: 85%;
+
+    padding: 8px 15px 8px 15px;
+    margin-left: 15px;
+
+    text-decoration: none;
+
+    color: #000000;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    border-radius: 10px;
+
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .navLink:hover {
+    color: #15559c;
+    background-color: #15549c28;
+  }
+}

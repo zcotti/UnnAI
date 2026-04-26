@@ -1,0 +1,19 @@
+.navSideBar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    max-width: 280px;
+    width: 20%;
+    height: 100%;
+
+    background-color: #F1F6F9;
+    border-right: 1px solid #DADEE0;
+}
+
+.logoUnn {
+    margin-top: 50px;
+
+    width: 100px;
+    height: 100px;
+}
