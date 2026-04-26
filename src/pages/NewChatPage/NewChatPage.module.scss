@@ -1,48 +1,147 @@
-// .newChatDiv {
-//   display: flex;
-//   flex-direction: column;
-
-//   width: 100%;
-// }
-
-// h1 {
-//   text-align: center;
-
-//   color: #1d60ad;
-
-//   font-weight: bold;
-//   font-size: 96px;
-
-//   margin-top: 70px;
-// }
-
 .newChatDiv {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  
+
   width: 100%;
   height: 100%;
-  
-  min-height: calc(100vh - 40px);
+  min-height: 0;
+}
+
+.chatHeader {
+  width: 100%;
+  max-width: 860px;
+  padding: 24px 20px 12px;
 }
 
 .h1 {
   text-align: center;
-  
-  color: #1d60ad;
-  
-  font-weight: bold;
-  font-size: 96px;
-  
-  margin-bottom: 50px;
+
+  color: var(--app-title);
+
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
 }
 
-.inputContainer {
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
   width: 100%;
-  
-  max-width: 800px;
-  margin-top: auto;
-  margin-bottom: 20px;
+  min-height: 0;
+  padding: 20px 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--app-border);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+
+    &:hover {
+      background: var(--app-border-strong);
+    }
+  }
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border) transparent;
+}
+
+.emptyState {
+  align-self: center;
+
+  width: min(100%, 520px);
+  margin-top: 48px;
+  padding: 18px 20px;
+
+  color: var(--app-text-soft);
+  background: var(--app-surface-soft);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+
+  font-size: 15px;
+  text-align: center;
+}
+
+.messageRow {
+  display: flex;
+  width: min(100%, 860px);
+  padding: 0 20px;
+}
+
+.userRow {
+  justify-content: flex-end;
+}
+
+.assistantRow {
+  justify-content: flex-start;
+}
+
+.messageBubble {
+  width: fit-content;
+  max-width: min(680px, 82%);
+  padding: 12px 14px;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+  line-height: 1.5;
+
+  p {
+    margin: 4px 0 0;
+  }
+}
+
+.userRow .messageBubble {
+  color: var(--chat-user-text);
+  background: var(--chat-user-bg);
+}
+
+.assistantRow .messageBubble {
+  color: var(--app-text);
+  background: transparent;
+  border: 0;
+}
+
+.messageBubble {
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.messageAuthor {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+@media (max-width: 720px) {
+  .chatHeader {
+    padding-top: 14px;
+  }
+
+  .h1 {
+    font-size: 40px;
+  }
+
+  .messages {
+    padding: 16px 0;
+  }
+
+  .messageBubble {
+    max-width: 90%;
+  }
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./SpaceModal.module.scss";
 
 export default function CreateSpaceModal({
@@ -25,6 +25,7 @@ export default function CreateSpaceModal({
       if (!open) return;
       if (e.key === "Escape") onClose();
     }
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
@@ -47,6 +48,7 @@ export default function CreateSpaceModal({
         </div>
 
         <form
+          className={styles.form}
           onSubmit={async (e) => {
             e.preventDefault();
             if (!isValid || submitting) return;
@@ -83,12 +85,14 @@ export default function CreateSpaceModal({
               disabled={!isValid || submitting}
               className={styles.primaryBtn}
             >
-              {submitting ? "Создаю…" : "Создать"}
+              {submitting ? "Создаю..." : "Создать"}
             </button>
           </div>
 
           {!isValid && (
-            <div className={styles.hint}>Минимум 2 символа в названии.</div>
+            <div className={styles.hint}>
+              Минимум 2 символа в названии.
+            </div>
           )}
         </form>
       </div>

@@ -7,8 +7,10 @@
     width: 20%;
     height: 100%;
 
-    background-color: #F1F6F9;
-    border-right: 1px solid #DADEE0;
+    background-color: var(--app-sidebar-bg);
+    border-right: 1px solid var(--app-border);
+
+    transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .logoUnn {
@@ -16,4 +18,7 @@
 
     width: 100px;
     height: 100px;
+
+    filter: var(--app-logo-filter);
+    transition: filter 160ms ease;
 }

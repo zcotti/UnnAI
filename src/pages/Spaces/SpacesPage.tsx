@@ -1,4 +1,4 @@
-import SpacesGridPage from "../../components/SpacesGridCards/SpacesGridCards";
+import { SpacesGridPage } from "../../components/SpacesGridCards";
 import styles from "./SpacesPage.module.scss";
 
 

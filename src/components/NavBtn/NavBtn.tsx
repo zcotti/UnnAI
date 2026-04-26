@@ -1,31 +1,37 @@
-import styles from "./NavBtn.module.scss";
 import { NavLink } from "react-router-dom";
+import styles from "./NavBtn.module.scss";
 
-export function NavBtn() {
+type NavBtnProps = {
+  onNewChat: () => void;
+};
+
+export function NavBtn({ onNewChat }: NavBtnProps) {
   return (
     <nav className={styles.nav}>
-      <div className={styles.link}>
-        <img className={styles.navIcon} src="./Vector.svg" alt="Новый чат" />
-        <NavLink
-          to="/new-chat"
-          className={({ isActive }) =>
-            `${styles.navLink} ${isActive ? styles.active : ""}`
-          }
-        >
+      <NavLink
+        to="/new-chat"
+        onClick={onNewChat}
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.active : ""}`
+        }
+      >
+        <img className={styles.navIcon} src="./Vector.svg" alt="" />
+        <span>
           Новый чат
-        </NavLink>
-      </div>
-      <div className={styles.link}>
-        <img className={styles.navIcon} src="./space.svg" alt="Новый чат" />
-        <NavLink
-          to="/spaces"
-          className={({ isActive }) =>
-            `${styles.navLink} ${isActive ? styles.active : ""}`
-          }
-        >
+        </span>
+      </NavLink>
+
+      <NavLink
+        to="/spaces"
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.active : ""}`
+        }
+      >
+        <img className={styles.navIcon} src="./space.svg" alt="" />
+        <span>
           Пространства
-        </NavLink>
-      </div>
+        </span>
+      </NavLink>
     </nav>
   );
 }

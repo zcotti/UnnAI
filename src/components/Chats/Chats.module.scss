@@ -7,7 +7,7 @@
 
 .chatsText {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--app-text-muted);
 
   padding-left: 30px;
 }
@@ -25,9 +25,11 @@
     padding: 8px 15px 8px 15px;
     margin-left: 15px;
 
+    border: 0;
+    background: transparent;
     text-decoration: none;
 
-    color: #000000;
+    color: var(--app-text);
 
     white-space: nowrap;
     overflow: hidden;
@@ -35,14 +37,28 @@
 
     font-size: 15px;
     font-weight: 400;
+    text-align: left;
 
     border-radius: 10px;
+    cursor: pointer;
 
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .navLink:hover {
-    color: #15559c;
-    background-color: #15549c28;
+  .navLink:hover,
+  .navLink.active {
+    color: var(--app-text);
+    background-color: var(--app-surface-soft);
   }
+}
+
+.emptyChats {
+  display: block;
+
+  padding: 8px 15px;
+  margin-left: 15px;
+
+  color: var(--app-text-muted);
+
+  font-size: 14px;
 }
